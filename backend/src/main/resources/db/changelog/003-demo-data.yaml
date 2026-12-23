@@ -1,0 +1,92 @@
+# Invented people, only for trying the application. Loaded with the "demo" context.
+databaseChangeLog:
+  - changeSet:
+      id: demo-employees
+      author: diegovinascodev
+      context: demo
+      changes:
+        - insert:
+            tableName: employee
+            columns:
+              - column: { name: full_name, value: "Laura Medina" }
+              - column: { name: position, value: "Contadora" }
+              - column: { name: monthly_salary, valueNumeric: 4200000 }
+              - column: { name: hired_on, valueDate: "2024-02-01" }
+        - insert:
+            tableName: employee
+            columns:
+              - column: { name: full_name, value: "Andrés Quintero" }
+              - column: { name: position, value: "Operario de bodega" }
+              - column: { name: monthly_salary, valueNumeric: 1750905 }
+              - column: { name: hired_on, valueDate: "2025-03-10" }
+        - insert:
+            tableName: employee
+            columns:
+              - column: { name: full_name, value: "Camila Rojas" }
+              - column: { name: position, value: "Líder de ventas" }
+              - column: { name: monthly_salary, valueNumeric: 7800000 }
+              - column: { name: hired_on, valueDate: "2023-08-15" }
+        - insert:
+            tableName: employee
+            columns:
+              - column: { name: full_name, value: "Alejandro Santos" }
+              - column: { name: position, value: "Técnico de soporte" }
+              - column: { name: monthly_salary, valueNumeric: 2310000 }
+              - column: { name: hired_on, valueDate: "2025-11-04" }
+        - insert:
+            tableName: employee
+            columns:
+              - column: { name: full_name, value: "Valentina Cruz" }
+              - column: { name: position, value: "Diseñadora" }
+              - column: { name: monthly_salary, valueNumeric: 3150000 }
+              - column: { name: hired_on, valueDate: "2026-07-16" }
+  - changeSet:
+      id: demo-pay-run
+      author: diegovinascodev
+      context: demo
+      changes:
+        - insert:
+            tableName: pay_run
+            columns:
+              - column: { name: first_day, valueDate: "2026-07-01" }
+              - column: { name: status, value: "OPEN" }
+        - insert:
+            tableName: work_entry
+            columns:
+              - column: { name: pay_run_id, valueComputed: "(SELECT id FROM pay_run WHERE first_day = '2026-07-01')" }
+              - column: { name: employee_id, valueComputed: "(SELECT id FROM employee WHERE full_name = 'Andrés Quintero')" }
+              - column: { name: entry_type, value: NIGHT_SURCHARGE }
+              - column: { name: work_day, valueDate: "2026-07-08" }
+              - column: { name: quantity, valueNumeric: 4 }
+        - insert:
+            tableName: work_entry
+            columns:
+              - column: { name: pay_run_id, valueComputed: "(SELECT id FROM pay_run WHERE first_day = '2026-07-01')" }
+              - column: { name: employee_id, valueComputed: "(SELECT id FROM employee WHERE full_name = 'Andrés Quintero')" }
+              - column: { name: entry_type, value: SUNDAY_DAY_OVERTIME }
+              - column: { name: work_day, valueDate: "2026-07-19" }
+              - column: { name: quantity, valueNumeric: 2 }
+        - insert:
+            tableName: work_entry
+            columns:
+              - column: { name: pay_run_id, valueComputed: "(SELECT id FROM pay_run WHERE first_day = '2026-07-01')" }
+              - column: { name: employee_id, valueComputed: "(SELECT id FROM employee WHERE full_name = 'Alejandro Santos')" }
+              - column: { name: entry_type, value: DAY_OVERTIME }
+              - column: { name: work_day, valueDate: "2026-07-10" }
+              - column: { name: quantity, valueNumeric: 2 }
+        - insert:
+            tableName: work_entry
+            columns:
+              - column: { name: pay_run_id, valueComputed: "(SELECT id FROM pay_run WHERE first_day = '2026-07-01')" }
+              - column: { name: employee_id, valueComputed: "(SELECT id FROM employee WHERE full_name = 'Alejandro Santos')" }
+              - column: { name: entry_type, value: DAY_OVERTIME }
+              - column: { name: work_day, valueDate: "2026-07-22" }
+              - column: { name: quantity, valueNumeric: 2 }
+        - insert:
+            tableName: work_entry
+            columns:
+              - column: { name: pay_run_id, valueComputed: "(SELECT id FROM pay_run WHERE first_day = '2026-07-01')" }
+              - column: { name: employee_id, valueComputed: "(SELECT id FROM employee WHERE full_name = 'Laura Medina')" }
+              - column: { name: entry_type, value: UNPAID_LEAVE }
+              - column: { name: work_day, valueDate: "2026-07-06" }
+              - column: { name: quantity, valueNumeric: 1 }

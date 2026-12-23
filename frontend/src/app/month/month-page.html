@@ -1,0 +1,86 @@
+@let t = i18n.t();
+@if (run(); as run) {
+  <div class="page-head">
+    <div>
+      <h1>{{ i18n.monthTitle(run.month) }}</h1>
+      @if (run.status === 'OPEN') {
+        <p class="lead">{{ t.isOpen }}</p>
+      } @else {
+        <p class="lead">{{ t.isClosed }} {{ i18n.fullDay(run.closedOn!) }}. {{ t.closedNote }}</p>
+      }
+    </div>
+    <div class="tools">
+      <label class="field">{{ t.month }}
+        <select #picker (change)="goTo(picker.value)">
+          @for (m of months(); track m.id) {
+            <option [value]="m.id" [selected]="m.id === run.id">{{ i18n.monthTitle(m.month) }}</option>
+          }
+        </select>
+      </label>
+      <button type="button" class="btn ghost" [disabled]="busy()" (click)="openNextMonth()">{{ t.openMonth }} {{ i18n.month(nextMonth()) }}</button>
+      @if (run.status === 'OPEN' && !askingToClose() && run.payslips.length) {
+        <button type="button" class="btn" [disabled]="busy()" (click)="askingToClose.set(true)">{{ t.closeMonth }}</button>
+      }
+    </div>
+  </div>
+
+  @if (askingToClose()) {
+    <div class="ask" role="alert">
+      <p>{{ t.closeQuestion }}</p>
+      <button type="button" class="btn" [disabled]="busy()" (click)="closeMonth()">{{ t.closeYes }}</button>
+      <button type="button" class="btn ghost" (click)="askingToClose.set(false)">{{ t.cancel }}</button>
+    </div>
+  }
+  @if (problem()) { <p class="problem" role="alert">{{ problem() }}</p> }
+
+  @if (selected(); as payslip) {
+    <div class="columns">
+      <section class="panel scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t.employee }}</th>
+              <th class="num more">{{ t.days }}</th>
+              <th class="num more">{{ t.earnings }}</th>
+              <th class="num more">{{ t.deductions }}</th>
+              <th class="num">{{ t.netPay }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of run.payslips; track p.employeeId) {
+              <tr [class.on]="p.employeeId === payslip.employeeId" (click)="select(p.employeeId)">
+                <td><button type="button" class="name" [attr.aria-pressed]="p.employeeId === payslip.employeeId">{{ p.fullName }}</button><small>{{ p.position }}</small></td>
+                <td class="num more">{{ p.workedDays }}</td>
+                <td class="num more">{{ i18n.number(p.earnings) }}</td>
+                <td class="num more">{{ i18n.number(p.deductions) }}</td>
+                <td class="num"><b>{{ i18n.number(p.netPay) }}</b></td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>{{ t.total }}</td>
+              <td class="more"></td>
+              <td class="num more">{{ i18n.number(run.earnings) }}</td>
+              <td class="num more">{{ i18n.number(run.deductions) }}</td>
+              <td class="num">{{ i18n.number(run.netPay) }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+      <div class="side">
+        <app-payslip-card [payslip]="payslip" />
+        <app-entries-form [payslip]="payslip" [month]="run.month" [editable]="run.status === 'OPEN'" [busy]="busy()"
+          (added)="addEntry($event)" (removed)="removeEntry($event)" />
+      </div>
+    </div>
+  } @else {
+    <p class="lead">{{ t.nobody }}</p>
+  }
+} @else {
+  @if (problem()) { <p class="problem" role="alert">{{ problem() }}</p> }
+  @if (months()?.length === 0) {
+    <h1>{{ t.noMonths }}</h1>
+    <button type="button" class="btn first" [disabled]="busy()" (click)="openNextMonth()">{{ t.openMonth }} {{ i18n.month(nextMonth()) }}</button>
+  }
+}

@@ -1,0 +1,53 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: ./mvnw -B verify
+        working-directory: backend
+
+  backend-sqlserver:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: Only-for-tests-1 # throwaway database that lives as long as this job
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - name: Start SQL Server
+        run: |
+          docker compose up -d
+          for i in $(seq 1 60); do
+            docker compose exec -T db /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$DB_PASSWORD" \
+              -b -Q "CREATE DATABASE payroll" && exit 0
+            sleep 2
+          done
+          docker compose logs db
+          exit 1
+      - run: ./mvnw -B verify
+        working-directory: backend
+        env:
+          SPRING_PROFILES_ACTIVE: sqlserver
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: frontend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build

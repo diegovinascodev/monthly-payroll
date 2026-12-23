@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: payroll
+  datasource:
+    url: jdbc:h2:mem:payroll;DB_CLOSE_DELAY=-1
+    username: sa
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/changelog/changelog.yaml
+    contexts: demo
+  mvc:
+    problemdetails:
+      enabled: true

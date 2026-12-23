@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include: { file: 001-tables.yaml, relativeToChangelogFile: true }
+  - include: { file: 002-legal-values-2026.yaml, relativeToChangelogFile: true }
+  - include: { file: 003-demo-data.yaml, relativeToChangelogFile: true }

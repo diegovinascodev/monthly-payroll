@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: legal-values-2026-01-01
+      author: diegovinascodev
+      changes:
+        - insert:
+            tableName: legal_values
+            columns:
+              - column: { name: valid_from, valueDate: "2026-01-01" }
+              - column: { name: minimum_wage, valueNumeric: 1750905 }
+              - column: { name: transport_allowance, valueNumeric: 249095 }
+              - column: { name: monthly_hours, valueNumeric: 220 }
+              - column: { name: sunday_surcharge, valueNumeric: 80 }
+              - column: { name: reason_en, value: "Minimum wage for 2026, and transport allowance of Decree 1470 of 2025" }
+              - column: { name: reason_es, value: "Salario mínimo de 2026 y auxilio de transporte del Decreto 1470 de 2025" }
+      rollback:
+        - delete: { tableName: legal_values, where: "valid_from = '2026-01-01'" }
+  - changeSet:
+      id: legal-values-2026-07-01
+      author: diegovinascodev
+      changes:
+        - insert:
+            tableName: legal_values
+            columns:
+              - column: { name: valid_from, valueDate: "2026-07-01" }
+              - column: { name: minimum_wage, valueNumeric: 1750905 }
+              - column: { name: transport_allowance, valueNumeric: 249095 }
+              - column: { name: monthly_hours, valueNumeric: 220 }
+              - column: { name: sunday_surcharge, valueNumeric: 90 }
+              - column: { name: reason_en, value: "Law 2466 of 2025: Sundays and holidays go from 80% to 90%" }
+              - column: { name: reason_es, value: "Ley 2466 de 2025: domingos y festivos pasan del 80 % al 90 %" }
+      rollback:
+        - delete: { tableName: legal_values, where: "valid_from = '2026-07-01'" }
+  - changeSet:
+      id: legal-values-2026-07-15
+      author: diegovinascodev
+      changes:
+        - insert:
+            tableName: legal_values
+            columns:
+              - column: { name: valid_from, valueDate: "2026-07-15" }
+              - column: { name: minimum_wage, valueNumeric: 1750905 }
+              - column: { name: transport_allowance, valueNumeric: 249095 }
+              - column: { name: monthly_hours, valueNumeric: 210 }
+              - column: { name: sunday_surcharge, valueNumeric: 90 }
+              - column: { name: reason_en, value: "Law 2101 of 2021: the week goes from 44 to 42 hours" }
+              - column: { name: reason_es, value: "Ley 2101 de 2021: la semana pasa de 44 a 42 horas" }
+      rollback:
+        - delete: { tableName: legal_values, where: "valid_from = '2026-07-15'" }
